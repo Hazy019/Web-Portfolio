@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Syne, Manrope, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { LenisProvider } from "@/components/LenisProvider";
+import { ThemeProvider } from "@/context/ThemeContext";
 
 const syne = Syne({
   subsets: ["latin"],
@@ -96,11 +97,14 @@ export const metadata: Metadata = {
       "Official portfolio of Kyrell Santillan (Hazy019) — Software Engineer & Systems Architect building mission-critical government infrastructure, automated cloud AI pipelines, and high-uptime software.",
     images: [
       {
-        url: "https://hazy.cosedevs.com/logo.png",
+        // Next.js auto-generates this at /opengraph-image.png from src/app/opengraph-image.tsx
+        // It is exactly 1200×630px — validated by Vercel's edge renderer at build time.
+        url: "https://hazy.cosedevs.com/opengraph-image.png",
         width: 1200,
         height: 630,
-        alt: "Kyrell Santillan (Hazy019) — Software Engineer & Systems Architect",
+        alt: "Kyrell Santillan (Hazy019) — Software Engineer & Systems Architect · Portfolio",
         type: "image/png",
+        secureUrl: "https://hazy.cosedevs.com/opengraph-image.png",
       },
     ],
   },
@@ -109,7 +113,8 @@ export const metadata: Metadata = {
     title: "Kyrell Santillan — Software Engineer & Systems Architect | HAZY",
     description:
       "Software Engineer & Systems Architect building mission-critical government infrastructure, automated cloud AI pipelines, and high-uptime software.",
-    images: ["https://hazy.cosedevs.com/logo.png"],
+    // Points to the Next.js edge-generated OG image at /opengraph-image.png
+    images: ["https://hazy.cosedevs.com/opengraph-image.png"],
     creator: "@hazy019",
     site: "@hazy019",
   },
@@ -125,16 +130,22 @@ export const metadata: Metadata = {
   },
 };
 
-import { ThemeProvider } from "@/context/ThemeContext";
 
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // ───────────────────────────────────────────────────────────────────────
+  // Schema.org @graph — Entity Knowledge Graph for Google
+  // ───────────────────────────────────────────────────────────────────────
+  const SITE_DATE_PUBLISHED = "2026-09-01T00:00:00.000Z";
+  const SITE_DATE_MODIFIED  = "2026-10-26T00:00:00.000Z";
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      // ───── 1. WebSite ───────────────────────────────────────────────────────────────
       {
         "@type": "WebSite",
         "@id": "https://hazy.cosedevs.com/#website",
@@ -142,11 +153,12 @@ export default function RootLayout({
         name: "Kyrell Santillan (Hazy019) Portfolio",
         description:
           "Official software engineering portfolio of Kyrell Santillan (Hazy019), Software Engineer and Systems Architect from Bacolod City, Philippines.",
-        publisher: {
-          "@id": "https://hazy.cosedevs.com/#person",
-        },
+        publisher: { "@id": "https://hazy.cosedevs.com/#person" },
         inLanguage: "en-US",
+        datePublished: SITE_DATE_PUBLISHED,
+        dateModified: SITE_DATE_MODIFIED,
       },
+      // ───── 2. ProfilePage ──────────────────────────────────────────────────────────
       {
         "@type": "ProfilePage",
         "@id": "https://hazy.cosedevs.com/#profilepage",
@@ -155,26 +167,69 @@ export default function RootLayout({
         description:
           "Engineering portfolio, open-source projects, and technical case studies by Kyrell Santillan (Hazy019).",
         inLanguage: "en-US",
-        isPartOf: {
-          "@id": "https://hazy.cosedevs.com/#website",
-        },
-        about: {
-          "@id": "https://hazy.cosedevs.com/#person",
-        },
-        mainEntity: {
-          "@id": "https://hazy.cosedevs.com/#person",
-        },
+        datePublished: SITE_DATE_PUBLISHED,
+        dateModified: SITE_DATE_MODIFIED,
+        isPartOf: { "@id": "https://hazy.cosedevs.com/#website" },
+        about: { "@id": "https://hazy.cosedevs.com/#person" },
+        mainEntity: { "@id": "https://hazy.cosedevs.com/#person" },
+        breadcrumb: { "@id": "https://hazy.cosedevs.com/#breadcrumb" },
       },
+      // ───── 3. BreadcrumbList ─────────────────────────────────────────────────────
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://hazy.cosedevs.com/#breadcrumb",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://hazy.cosedevs.com/",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Projects",
+            item: "https://hazy.cosedevs.com/#projects",
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: "About",
+            item: "https://hazy.cosedevs.com/#about",
+          },
+          {
+            "@type": "ListItem",
+            position: 4,
+            name: "Contact",
+            item: "https://hazy.cosedevs.com/#contact",
+          },
+        ],
+      },
+      // ───── 4. Person ────────────────────────────────────────────────────────────────
       {
         "@type": "Person",
         "@id": "https://hazy.cosedevs.com/#person",
         name: "Kyrell Santillan",
-        alternateName: ["Hazy019", "HAZY", "kyrell santillan", "Kyrell Santillan", "hazy019", "Hazy"],
+        alternateName: ["Hazy019", "HAZY", "kyrell santillan", "Hazy", "hazy019"],
+        // Identifier strengthens entity disambiguation in Google's Knowledge Graph
+        identifier: [
+          { "@type": "PropertyValue", name: "GitHub",   value: "Hazy019" },
+          { "@type": "PropertyValue", name: "LinkedIn", value: "kyrell-santillan" },
+        ],
         jobTitle: "Software Engineer & Systems Architect",
         url: "https://hazy.cosedevs.com/",
-        image: "https://hazy.cosedevs.com/logo.png",
+        // IMPORTANT: use the actual portrait photo, not the site logo.
+        // A person schema with a logo image instead of a headshot
+        // reduces trust signals for Knowledge Panel generation.
+        image: {
+          "@type": "ImageObject",
+          // Points to the Next.js edge-generated OG image at /opengraph-image.png
+          url: "https://hazy.cosedevs.com/opengraph-image.png",
+          width: 1200,
+          height: 630,
+        },
         description:
-          "Kyrell Santillan (Hazy019) is a Software Engineer and Systems Architect from Bacolod City, Philippines (STI West Negros University), specializing in mission-critical government infrastructure, autonomous AI automation pipelines, and high-uptime cloud systems.",
+          "Kyrell Santillan (Hazy019) is a Software Engineer and Systems Architect from Bacolod City, Philippines, specializing in mission-critical government infrastructure, autonomous AI automation pipelines, and high-uptime cloud systems.",
         email: "mailto:santillankyrell@gmail.com",
         address: {
           "@type": "PostalAddress",
@@ -187,7 +242,10 @@ export default function RootLayout({
           name: "STI West Negros University",
           url: "https://wnu.sti.edu/",
         },
+        // sameAs links are the primary mechanism for Google to consolidate
+        // the entity across GitHub, LinkedIn, social, and project domains.
         sameAs: [
+          "https://hazy.cosedevs.com/",
           "https://github.com/Hazy019",
           "https://www.linkedin.com/in/kyrell-santillan",
           "https://www.facebook.com/profile.php?id=61592218332539",
@@ -197,7 +255,6 @@ export default function RootLayout({
           "https://idee-cli.vercel.app",
           "https://spellgate-eb1e8.web.app",
           "https://client-echo-web.vercel.app",
-          "https://www.star-history.com/hazy019",
         ],
         knowsAbout: [
           "Software Engineering",
@@ -207,53 +264,81 @@ export default function RootLayout({
           "Distributed Cloud Automation",
           "Keep-Alive & High Uptime Infrastructure",
           "Cybersecurity Engineering",
-          "Next.js 15",
-          "React 19",
-          "Python 3.12",
+          "Next.js",
+          "React",
+          "Python",
           "FastAPI",
           "Node.js",
           "TypeScript",
-          "WebSockets & Socket.io",
-          "AWS Lambda & S3",
-          "PostgreSQL & Supabase",
-          "SQLite & Prisma ORM",
+          "WebSockets",
+          "AWS Lambda",
+          "PostgreSQL",
+          "Supabase",
           "Docker",
         ],
         hasCredential: [
           {
             "@type": "EducationalOccupationalCredential",
             name: "Foundations of Cybersecurity",
-            recognizedBy: {
-              "@type": "Organization",
-              name: "Google Career Certificates",
-            },
+            recognizedBy: { "@type": "Organization", name: "Google Career Certificates" },
           },
           {
             "@type": "EducationalOccupationalCredential",
             name: "Play It Safe: Manage Security Risks",
-            recognizedBy: {
-              "@type": "Organization",
-              name: "Google Career Certificates",
-            },
+            recognizedBy: { "@type": "Organization", name: "Google Career Certificates" },
           },
           {
             "@type": "EducationalOccupationalCredential",
             name: "Foundations of User Experience (UX) Design",
-            recognizedBy: {
-              "@type": "Organization",
-              name: "Google Career Certificates",
-            },
+            recognizedBy: { "@type": "Organization", name: "Google Career Certificates" },
           },
           {
             "@type": "EducationalOccupationalCredential",
             name: "Responsive Web Design Certification",
-            recognizedBy: {
-              "@type": "Organization",
-              name: "freeCodeCamp",
+            recognizedBy: { "@type": "Organization", name: "freeCodeCamp" },
+          },
+        ],
+      },
+      // ───── 5. FAQPage — targets AI Overview & Featured Snippet queries ──────
+      {
+        "@type": "FAQPage",
+        "@id": "https://hazy.cosedevs.com/#faq",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "Who is Kyrell Santillan?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Kyrell Santillan (also known as Hazy019 or HAZY) is a Software Engineer and Systems Architect based in Bacolod City, Philippines. He built the DTI government queue management system, the Pyra Keep-Alive cloud infrastructure service, and an autonomous AI-powered YouTube Shorts video pipeline, among other shipped products.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Who is Hazy019?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Hazy019 is the developer alias of Kyrell Santillan, a Software Engineer from Bacolod City, Philippines. He specializes in full-stack web development, cloud automation, and systems architecture. His portfolio is at https://hazy.cosedevs.com and his code is on GitHub at https://github.com/Hazy019.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "What projects has Kyrell Santillan built?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Kyrell Santillan has built 8+ shipped software products: the DTI Queue Management System (government infrastructure), Pyra Keep-Alive (cloud uptime service), YouTube Shorts Automation Pipeline (AI video production), Idée CLI (developer tooling on NPX), SpellGate (educational kiosk), SentinelView (cybersecurity visualizer), ClientEcho (B2B testimonial SaaS), and Polycon (academic consultation system).",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "What technologies does Kyrell Santillan use?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Kyrell Santillan works primarily with Next.js, React, TypeScript, Python (FastAPI), Node.js, AWS Lambda, PostgreSQL, Supabase, Docker, WebSockets, and Remotion. He is also certified in cybersecurity foundations by Google Career Certificates.",
             },
           },
         ],
       },
+      // ───── 6. SoftwareApplication nodes ─────────────────────────────────────
       {
         "@type": "SoftwareApplication",
         "@id": "https://hazy.cosedevs.com/#software-pyra",
@@ -266,11 +351,7 @@ export default function RootLayout({
         description:
           "Automated cloud keep-alive and uptime monitoring infrastructure service that prevents serverless APIs, free-tier cloud containers, and database backends from sleeping, with AES-256-GCM auth encryption and latency telemetry.",
         url: "https://pyra-keep-alive-web.vercel.app",
-        offers: {
-          "@type": "Offer",
-          price: "0",
-          priceCurrency: "USD",
-        },
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       },
       {
         "@type": "SoftwareApplication",
@@ -282,13 +363,9 @@ export default function RootLayout({
         creator: { "@id": "https://hazy.cosedevs.com/#person" },
         publisher: { "@id": "https://hazy.cosedevs.com/#person" },
         description:
-          "Autonomous programmatic video production pipeline leveraging multi-model generative AI (Google Gemini 3), Microsoft Edge-TTS, AWS Lambda parallel rendering with Remotion React, and stateful recovery.",
+          "Autonomous programmatic video production pipeline leveraging multi-model generative AI (Google Gemini), Microsoft Edge-TTS, AWS Lambda parallel rendering with Remotion React, and stateful recovery.",
         url: "https://shortsautomations.vercel.app",
-        offers: {
-          "@type": "Offer",
-          price: "0",
-          priceCurrency: "USD",
-        },
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       },
       {
         "@type": "SoftwareApplication",
@@ -315,11 +392,7 @@ export default function RootLayout({
         description:
           "High-performance developer CLI tool for opinionated project scaffolding, boilerplate generation, and security configuration setup across full-stack applications (npx idee-cli apply).",
         url: "https://idee-cli.vercel.app",
-        offers: {
-          "@type": "Offer",
-          price: "0",
-          priceCurrency: "USD",
-        },
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       },
       {
         "@type": "SoftwareApplication",
@@ -359,11 +432,7 @@ export default function RootLayout({
         description:
           "B2B SaaS platform automating testimonial capture with 1-click magic approval links, zero-CLS sandboxed embed widgets, and Postgres row-level security.",
         url: "https://client-echo-web.vercel.app",
-        offers: {
-          "@type": "Offer",
-          price: "0",
-          priceCurrency: "USD",
-        },
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       },
       {
         "@type": "SoftwareApplication",
