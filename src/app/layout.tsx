@@ -25,6 +25,8 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const SITE_URL = "https://hazy.cosedevs.com";
+
 export const viewport: Viewport = {
   themeColor: "#07090e",
   width: "device-width",
@@ -32,47 +34,27 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Kyrell Santillan — Software Engineer & Systems Architect | HAZY",
-    template: "%s | Kyrell Santillan",
+    default: "Kyrell Santillan — Full-Stack Developer & Systems Architect | HAZY",
+    template: "%s | HAZY",
   },
   description:
-    "Kyrell Santillan (Hazy019) is a Software Engineer & Systems Architect from Bacolod City, Philippines. Creator of the DTI government queue system, Pyra Keep-Alive, automated AI pipelines, and distributed cloud applications.",
+    "Kyrell Santillan (HAZY / Hazy019) is a full-stack developer in the Philippines building Next.js web apps, government queue systems, and AI cloud pipelines.",
   keywords: [
     "Kyrell Santillan",
-    "Kyrell",
-    "Santillan",
     "Hazy",
     "Hazy019",
     "HAZY",
-    "Software Engineer",
-    "Systems Architect",
-    "Full-Stack Developer",
-    "Cloud Automation Engineer",
-    "Backend Engineer",
-    "Frontend Developer",
+    "Full-Stack Developer Philippines",
     "Next.js Developer",
-    "TypeScript Engineer",
-    "Python Developer",
-    "FastAPI",
-    "AWS Lambda",
-    "Remotion React",
-    "DTI Queue System",
-    "YouTube Shorts Automation",
-    "Pyra Keep-Alive",
-    "IDEE-CLI",
-    "SentinelView",
-    "SpellGate",
-    "ClientEcho",
-    "Polycon",
+    "TypeScript",
+    "Systems Architect",
     "Bacolod City Developer",
-    "Philippines Software Engineer",
-    "cosedevs",
   ],
-  authors: [{ name: "Kyrell Santillan", url: "https://hazy.cosedevs.com" }],
+  authors: [{ name: "Kyrell Santillan", url: SITE_URL }],
   creator: "Kyrell Santillan",
   publisher: "Kyrell Santillan",
-  metadataBase: new URL("https://hazy.cosedevs.com"),
   alternates: {
     canonical: "/",
   },
@@ -89,39 +71,31 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    locale: "en_US",
-    url: "https://hazy.cosedevs.com",
-    siteName: "Kyrell Santillan · Portfolio",
-    title: "Kyrell Santillan — Software Engineer & Systems Architect | HAZY",
+    locale: "en_PH",
+    url: SITE_URL,
+    siteName: "HAZY — Kyrell Santillan",
+    title: "Kyrell Santillan — Full-Stack Developer & Systems Architect | HAZY",
     description:
-      "Official portfolio of Kyrell Santillan (Hazy019) — Software Engineer & Systems Architect building mission-critical government infrastructure, automated cloud AI pipelines, and high-uptime software.",
+      "Portfolio of Kyrell Santillan (Hazy019), full-stack developer in the Philippines. Featured work: DTI Queue System, YouTube Shorts Pipeline, Polycon, SpellGate, IDEE-CLI, SentinelView.",
     images: [
       {
-        // Next.js auto-generates this at /opengraph-image.png from src/app/opengraph-image.tsx
-        // It is exactly 1200×630px — validated by Vercel's edge renderer at build time.
-        url: "https://hazy.cosedevs.com/opengraph-image.png",
+        url: "/opengraph-image.png",
         width: 1200,
         height: 630,
-        alt: "Kyrell Santillan (Hazy019) — Software Engineer & Systems Architect · Portfolio",
+        alt: "Kyrell Santillan (HAZY / Hazy019) — Full-Stack Developer & Systems Architect",
         type: "image/png",
-        secureUrl: "https://hazy.cosedevs.com/opengraph-image.png",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kyrell Santillan — Software Engineer & Systems Architect | HAZY",
+    title: "Kyrell Santillan — Full-Stack Developer & Systems Architect | HAZY",
     description:
-      "Software Engineer & Systems Architect building mission-critical government infrastructure, automated cloud AI pipelines, and high-uptime software.",
-    // Points to the Next.js edge-generated OG image at /opengraph-image.png
-    images: ["https://hazy.cosedevs.com/opengraph-image.png"],
-    creator: "@hazy019",
-    site: "@hazy019",
+      "Full-stack developer in the Philippines building Next.js apps, government infrastructure, and automated cloud pipelines.",
+    images: ["/opengraph-image.png"],
   },
   icons: {
-    icon: [
-      { url: "/logo.png", type: "image/png" },
-    ],
+    icon: [{ url: "/logo.png", type: "image/png" }],
     shortcut: "/logo.png",
     apple: "/logo.png",
   },
@@ -130,107 +104,37 @@ export const metadata: Metadata = {
   },
 };
 
-
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // ───────────────────────────────────────────────────────────────────────
-  // Schema.org @graph — Entity Knowledge Graph for Google
-  // ───────────────────────────────────────────────────────────────────────
   const SITE_DATE_PUBLISHED = "2026-09-01T00:00:00.000Z";
-  const SITE_DATE_MODIFIED  = "2026-10-26T00:00:00.000Z";
+  const SITE_DATE_MODIFIED = "2026-10-26T00:00:00.000Z";
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      // ───── 1. WebSite ───────────────────────────────────────────────────────────────
-      {
-        "@type": "WebSite",
-        "@id": "https://hazy.cosedevs.com/#website",
-        url: "https://hazy.cosedevs.com/",
-        name: "Kyrell Santillan (Hazy019) Portfolio",
-        description:
-          "Official software engineering portfolio of Kyrell Santillan (Hazy019), Software Engineer and Systems Architect from Bacolod City, Philippines.",
-        publisher: { "@id": "https://hazy.cosedevs.com/#person" },
-        inLanguage: "en-US",
-        datePublished: SITE_DATE_PUBLISHED,
-        dateModified: SITE_DATE_MODIFIED,
-      },
-      // ───── 2. ProfilePage ──────────────────────────────────────────────────────────
-      {
-        "@type": "ProfilePage",
-        "@id": "https://hazy.cosedevs.com/#profilepage",
-        url: "https://hazy.cosedevs.com/",
-        name: "Kyrell Santillan (Hazy019) — Software Engineer & Systems Architect",
-        description:
-          "Engineering portfolio, open-source projects, and technical case studies by Kyrell Santillan (Hazy019).",
-        inLanguage: "en-US",
-        datePublished: SITE_DATE_PUBLISHED,
-        dateModified: SITE_DATE_MODIFIED,
-        isPartOf: { "@id": "https://hazy.cosedevs.com/#website" },
-        about: { "@id": "https://hazy.cosedevs.com/#person" },
-        mainEntity: { "@id": "https://hazy.cosedevs.com/#person" },
-        breadcrumb: { "@id": "https://hazy.cosedevs.com/#breadcrumb" },
-      },
-      // ───── 3. BreadcrumbList ─────────────────────────────────────────────────────
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://hazy.cosedevs.com/#breadcrumb",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: "https://hazy.cosedevs.com/",
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Projects",
-            item: "https://hazy.cosedevs.com/#projects",
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: "About",
-            item: "https://hazy.cosedevs.com/#about",
-          },
-          {
-            "@type": "ListItem",
-            position: 4,
-            name: "Contact",
-            item: "https://hazy.cosedevs.com/#contact",
-          },
-        ],
-      },
-      // ───── 4. Person ────────────────────────────────────────────────────────────────
       {
         "@type": "Person",
-        "@id": "https://hazy.cosedevs.com/#person",
+        "@id": `${SITE_URL}/#person`,
         name: "Kyrell Santillan",
-        alternateName: ["Hazy019", "HAZY", "kyrell santillan", "Hazy", "hazy019"],
-        // Identifier strengthens entity disambiguation in Google's Knowledge Graph
+        alternateName: ["HAZY", "Hazy019", "Satoraiko"],
         identifier: [
-          { "@type": "PropertyValue", name: "GitHub",   value: "Hazy019" },
+          { "@type": "PropertyValue", name: "GitHub", value: "Hazy019" },
           { "@type": "PropertyValue", name: "LinkedIn", value: "kyrell-santillan" },
         ],
-        jobTitle: "Software Engineer & Systems Architect",
-        url: "https://hazy.cosedevs.com/",
-        // IMPORTANT: use the actual portrait photo, not the site logo.
-        // A person schema with a logo image instead of a headshot
-        // reduces trust signals for Knowledge Panel generation.
-        image: {
-          "@type": "ImageObject",
-          // Points to the Next.js edge-generated OG image at /opengraph-image.png
-          url: "https://hazy.cosedevs.com/opengraph-image.png",
-          width: 1200,
-          height: 630,
-        },
+        jobTitle: "Full-Stack Developer & Systems Architect",
         description:
-          "Kyrell Santillan (Hazy019) is a Software Engineer and Systems Architect from Bacolod City, Philippines, specializing in mission-critical government infrastructure, autonomous AI automation pipelines, and high-uptime cloud systems.",
+          "Kyrell Santillan (Hazy019) is a full-stack developer and systems architect from Bacolod City, Philippines, specializing in Next.js, TypeScript, Python, and cloud automation.",
+        url: SITE_URL,
+        // TODO: Add a portrait photo at public/kyrell-santillan.jpg and update this URL
+        image: `${SITE_URL}/opengraph-image.png`,
         email: "mailto:santillankyrell@gmail.com",
+        nationality: {
+          "@type": "Country",
+          name: "Philippines",
+        },
         address: {
           "@type": "PostalAddress",
           addressLocality: "Bacolod City",
@@ -242,39 +146,21 @@ export default function RootLayout({
           name: "STI West Negros University",
           url: "https://wnu.sti.edu/",
         },
-        // sameAs links are the primary mechanism for Google to consolidate
-        // the entity across GitHub, LinkedIn, social, and project domains.
-        sameAs: [
-          "https://hazy.cosedevs.com/",
-          "https://github.com/Hazy019",
-          "https://www.linkedin.com/in/kyrell-santillan",
-          "https://www.facebook.com/profile.php?id=61592218332539",
-          "https://www.youtube.com/@Hazy_Insight",
-          "https://pyra-keep-alive-web.vercel.app",
-          "https://shortsautomations.vercel.app",
-          "https://idee-cli.vercel.app",
-          "https://spellgate-eb1e8.web.app",
-          "https://client-echo-web.vercel.app",
-        ],
         knowsAbout: [
-          "Software Engineering",
-          "Systems Architecture",
           "Full-Stack Web Development",
-          "Government Software Infrastructure",
-          "Distributed Cloud Automation",
-          "Keep-Alive & High Uptime Infrastructure",
-          "Cybersecurity Engineering",
           "Next.js",
           "React",
+          "TypeScript",
           "Python",
           "FastAPI",
           "Node.js",
-          "TypeScript",
-          "WebSockets",
           "AWS Lambda",
           "PostgreSQL",
           "Supabase",
           "Docker",
+          "WebSockets",
+          "Systems Architecture",
+          "Cloud Automation",
         ],
         hasCredential: [
           {
@@ -298,162 +184,117 @@ export default function RootLayout({
             recognizedBy: { "@type": "Organization", name: "freeCodeCamp" },
           },
         ],
-      },
-      // ───── 5. FAQPage — targets AI Overview & Featured Snippet queries ──────
-      {
-        "@type": "FAQPage",
-        "@id": "https://hazy.cosedevs.com/#faq",
-        mainEntity: [
-          {
-            "@type": "Question",
-            name: "Who is Kyrell Santillan?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Kyrell Santillan (also known as Hazy019 or HAZY) is a Software Engineer and Systems Architect based in Bacolod City, Philippines. He built the DTI government queue management system, the Pyra Keep-Alive cloud infrastructure service, and an autonomous AI-powered YouTube Shorts video pipeline, among other shipped products.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Who is Hazy019?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Hazy019 is the developer alias of Kyrell Santillan, a Software Engineer from Bacolod City, Philippines. He specializes in full-stack web development, cloud automation, and systems architecture. His portfolio is at https://hazy.cosedevs.com and his code is on GitHub at https://github.com/Hazy019.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "What projects has Kyrell Santillan built?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Kyrell Santillan has built 8+ shipped software products: the DTI Queue Management System (government infrastructure), Pyra Keep-Alive (cloud uptime service), YouTube Shorts Automation Pipeline (AI video production), Idée CLI (developer tooling on NPX), SpellGate (educational kiosk), SentinelView (cybersecurity visualizer), ClientEcho (B2B testimonial SaaS), and Polycon (academic consultation system).",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "What technologies does Kyrell Santillan use?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Kyrell Santillan works primarily with Next.js, React, TypeScript, Python (FastAPI), Node.js, AWS Lambda, PostgreSQL, Supabase, Docker, WebSockets, and Remotion. He is also certified in cybersecurity foundations by Google Career Certificates.",
-            },
-          },
+        sameAs: [
+          "https://github.com/Hazy019",
+          "https://www.linkedin.com/in/kyrell-santillan",
+          "https://www.youtube.com/@Hazy_Insight",
+          "https://www.facebook.com/profile.php?id=61592218332539",
         ],
       },
-      // ───── 6. SoftwareApplication nodes ─────────────────────────────────────
       {
-        "@type": "SoftwareApplication",
-        "@id": "https://hazy.cosedevs.com/#software-pyra",
-        name: "Pyra Keep-Alive Web",
-        applicationCategory: "DeveloperApplication",
-        operatingSystem: "Cloud / Web",
-        author: { "@id": "https://hazy.cosedevs.com/#person" },
-        creator: { "@id": "https://hazy.cosedevs.com/#person" },
-        publisher: { "@id": "https://hazy.cosedevs.com/#person" },
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        url: SITE_URL,
+        name: "HAZY — Kyrell Santillan Portfolio",
         description:
-          "Automated cloud keep-alive and uptime monitoring infrastructure service that prevents serverless APIs, free-tier cloud containers, and database backends from sleeping, with AES-256-GCM auth encryption and latency telemetry.",
-        url: "https://pyra-keep-alive-web.vercel.app",
-        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          "Personal developer portfolio and technical case studies by Kyrell Santillan (Hazy019).",
+        inLanguage: "en-PH",
+        publisher: { "@id": `${SITE_URL}/#person` },
+        author: { "@id": `${SITE_URL}/#person` },
+        datePublished: SITE_DATE_PUBLISHED,
+        dateModified: SITE_DATE_MODIFIED,
       },
       {
-        "@type": "SoftwareApplication",
-        "@id": "https://hazy.cosedevs.com/#software-yt-shorts",
-        name: "YouTube Shorts Automated Video Pipeline",
-        applicationCategory: "MultimediaApplication",
-        operatingSystem: "Cloud / AWS Lambda",
-        author: { "@id": "https://hazy.cosedevs.com/#person" },
-        creator: { "@id": "https://hazy.cosedevs.com/#person" },
-        publisher: { "@id": "https://hazy.cosedevs.com/#person" },
+        "@type": "ProfilePage",
+        "@id": `${SITE_URL}/#profilepage`,
+        url: SITE_URL,
+        name: "Kyrell Santillan — Full-Stack Developer & Systems Architect",
         description:
-          "Autonomous programmatic video production pipeline leveraging multi-model generative AI (Google Gemini), Microsoft Edge-TTS, AWS Lambda parallel rendering with Remotion React, and stateful recovery.",
-        url: "https://shortsautomations.vercel.app",
-        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          "Engineering portfolio, open-source projects, and technical case studies by Kyrell Santillan (Hazy019).",
+        inLanguage: "en-PH",
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        mainEntity: { "@id": `${SITE_URL}/#person` },
+        about: { "@id": `${SITE_URL}/#person` },
+        datePublished: SITE_DATE_PUBLISHED,
+        dateModified: SITE_DATE_MODIFIED,
       },
       {
-        "@type": "SoftwareApplication",
-        "@id": "https://hazy.cosedevs.com/#software-dti-queue",
-        name: "DTI Local Queue & Ticket Management System",
-        applicationCategory: "BusinessApplication",
-        operatingSystem: "Self-Hosted LAN / Linux / Windows",
-        author: { "@id": "https://hazy.cosedevs.com/#person" },
-        creator: { "@id": "https://hazy.cosedevs.com/#person" },
-        publisher: { "@id": "https://hazy.cosedevs.com/#person" },
+        "@type": "SoftwareSourceCode",
+        "@id": `${SITE_URL}/#project-dti-queue`,
+        name: "DTI Local Queue & Ticket System",
         description:
-          "Government service queue ticketing and real-time counter orchestration system with WebSocket concurrency, thermal receipt printing, and SQLite transaction safety built for the Department of Trade and Industry.",
-        url: "https://github.com/Hazy019/DTI-Queue-System",
+          "Government service queue ticketing and real-time counter orchestration system with WebSocket concurrency and SQLite transaction safety.",
+        codeRepository: "https://github.com/Hazy019/DTI-Queue-System",
+        url: `${SITE_URL}/projects/dti-queue`,
+        programmingLanguage: ["TypeScript", "JavaScript"],
+        creator: { "@id": `${SITE_URL}/#person` },
       },
       {
-        "@type": "SoftwareApplication",
-        "@id": "https://hazy.cosedevs.com/#software-idee-cli",
-        name: "Idée CLI",
-        applicationCategory: "DeveloperApplication",
-        operatingSystem: "Cross-platform (Node.js / NPX)",
-        author: { "@id": "https://hazy.cosedevs.com/#person" },
-        creator: { "@id": "https://hazy.cosedevs.com/#person" },
-        publisher: { "@id": "https://hazy.cosedevs.com/#person" },
+        "@type": "SoftwareSourceCode",
+        "@id": `${SITE_URL}/#project-yt-shorts`,
+        name: "YouTube Shorts Automated Pipeline",
         description:
-          "High-performance developer CLI tool for opinionated project scaffolding, boilerplate generation, and security configuration setup across full-stack applications (npx idee-cli apply).",
-        url: "https://idee-cli.vercel.app",
-        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          "Autonomous programmatic video production pipeline using Gemini AI, Edge-TTS, AWS Lambda, and Remotion React.",
+        codeRepository: "https://github.com/Hazy019/youtube-shorts-automation",
+        url: `${SITE_URL}/projects/yt-shorts`,
+        programmingLanguage: ["Python", "TypeScript"],
+        creator: { "@id": `${SITE_URL}/#person` },
       },
       {
-        "@type": "SoftwareApplication",
-        "@id": "https://hazy.cosedevs.com/#software-spellgate",
-        name: "SpellGate Screen-Time Spelling Kiosk",
-        applicationCategory: "EducationalApplication",
-        operatingSystem: "Windows 10/11",
-        author: { "@id": "https://hazy.cosedevs.com/#person" },
-        creator: { "@id": "https://hazy.cosedevs.com/#person" },
-        publisher: { "@id": "https://hazy.cosedevs.com/#person" },
+        "@type": "SoftwareSourceCode",
+        "@id": `${SITE_URL}/#project-polycon`,
+        name: "Polycon LMS",
         description:
-          "Educational screen-time management kiosk locking down children's PCs behind spelling challenges generated by an AI cascade engine with a real-time parent monitoring dashboard.",
-        url: "https://spellgate-eb1e8.web.app",
+          "Full-stack educational consultation portal with real-time faculty booking, AI session audio transcription, and grade analytics.",
+        codeRepository: "https://github.com/xenhusk/POLYCON",
+        url: `${SITE_URL}/projects/polycon`,
+        programmingLanguage: ["TypeScript", "Python"],
+        creator: { "@id": `${SITE_URL}/#person` },
       },
       {
-        "@type": "SoftwareApplication",
-        "@id": "https://hazy.cosedevs.com/#software-sentinelview",
-        name: "SentinelView Cyber Threat Visualizer",
-        applicationCategory: "SecurityApplication",
-        operatingSystem: "Web / Linux",
-        author: { "@id": "https://hazy.cosedevs.com/#person" },
-        creator: { "@id": "https://hazy.cosedevs.com/#person" },
-        publisher: { "@id": "https://hazy.cosedevs.com/#person" },
+        "@type": "SoftwareSourceCode",
+        "@id": `${SITE_URL}/#project-spellgate`,
+        name: "SpellGate",
         description:
-          "Real-time cybersecurity threat visualizer and SIEM simulator streaming pattern-based intrusion alerts over WebSockets to an interactive 3D Three.js attack globe.",
-        url: "https://github.com/Hazy019/SentinelView",
+          "Educational screen-time management kiosk locking PCs behind AI-generated spelling challenges with a parent dashboard.",
+        url: `${SITE_URL}/projects/spell-gate`,
+        programmingLanguage: ["TypeScript"],
+        creator: { "@id": `${SITE_URL}/#person` },
       },
       {
-        "@type": "SoftwareApplication",
-        "@id": "https://hazy.cosedevs.com/#software-clientecho",
-        name: "ClientEcho Testimonial Platform",
-        applicationCategory: "BusinessApplication",
-        operatingSystem: "Cloud / Web",
-        author: { "@id": "https://hazy.cosedevs.com/#person" },
-        creator: { "@id": "https://hazy.cosedevs.com/#person" },
-        publisher: { "@id": "https://hazy.cosedevs.com/#person" },
+        "@type": "SoftwareSourceCode",
+        "@id": `${SITE_URL}/#project-idee-cli`,
+        name: "IDEE-CLI",
         description:
-          "B2B SaaS platform automating testimonial capture with 1-click magic approval links, zero-CLS sandboxed embed widgets, and Postgres row-level security.",
-        url: "https://client-echo-web.vercel.app",
-        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          "Developer CLI tool for opinionated project scaffolding, boilerplate generation, and security configuration setup.",
+        url: `${SITE_URL}/projects/idee-cli`,
+        programmingLanguage: ["TypeScript", "Node.js"],
+        creator: { "@id": `${SITE_URL}/#person` },
       },
       {
-        "@type": "SoftwareApplication",
-        "@id": "https://hazy.cosedevs.com/#software-polycon",
-        name: "Polycon Academic Consultation System",
-        applicationCategory: "EducationalApplication",
-        operatingSystem: "Web / Cloud",
-        author: { "@id": "https://hazy.cosedevs.com/#person" },
-        creator: { "@id": "https://hazy.cosedevs.com/#person" },
-        publisher: { "@id": "https://hazy.cosedevs.com/#person" },
+        "@type": "SoftwareSourceCode",
+        "@id": `${SITE_URL}/#project-sentinelview`,
+        name: "SentinelView",
         description:
-          "Full-stack educational consultation portal with real-time faculty booking, AI session audio transcription via AssemblyAI, and statistical grade impact analytics.",
-        url: "https://github.com/xenhusk/POLYCON",
+          "Real-time cybersecurity threat visualizer streaming pattern-based intrusion alerts over WebSockets to a 3D Three.js globe.",
+        codeRepository: "https://github.com/Hazy019/SentinelView",
+        url: `${SITE_URL}/projects/sentinel-view`,
+        programmingLanguage: ["TypeScript", "Python"],
+        creator: { "@id": `${SITE_URL}/#person` },
       },
     ],
   };
 
+  const safeJsonLd = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
+
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${syne.variable} ${manrope.variable} ${jetbrainsMono.variable}`}>
+    <html
+      lang="en"
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${syne.variable} ${manrope.variable} ${jetbrainsMono.variable}`}
+    >
       <head>
-        <meta name="google-site-verification" content="ZL-rIBLn4dRYbQvp5nrjL1SfCtzVrel-UX-sP3Pl9ME" />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var t=localStorage.getItem("hazy_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}else if(window.matchMedia("(prefers-color-scheme: light)").matches){document.documentElement.setAttribute("data-theme","light");}else{document.documentElement.setAttribute("data-theme","dark");}}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();`,
@@ -461,17 +302,17 @@ export default function RootLayout({
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd }}
         />
       </head>
-      <body suppressHydrationWarning className="antialiased selection:bg-emerald-500/30 selection:text-emerald-300">
+      <body
+        suppressHydrationWarning
+        className="antialiased selection:bg-emerald-500/30 selection:text-emerald-300"
+      >
         <ThemeProvider>
-          <LenisProvider>
-            {children}
-          </LenisProvider>
+          <LenisProvider>{children}</LenisProvider>
         </ThemeProvider>
       </body>
     </html>
   );
 }
-

@@ -138,11 +138,11 @@ export function Hero() {
     const wordEls = [word1Ref.current, word2Ref.current, word3Ref.current];
     const supportingEls = [valuePropRef.current, statsContainerRef.current];
 
-    gsap.set(wordEls, { opacity: 0, y: "100%" });
-    gsap.set(supportingEls, { opacity: 0, y: 24 });
+    // Keep H1 at opacity: 1 so crawlers never snapshot an invisible headline
+    gsap.set(wordEls, { y: "100%" });
+    gsap.set(supportingEls, { y: 24 });
 
     gsap.to(wordEls, {
-      opacity: 1,
       y: "0%",
       duration: 0.85,
       stagger: 0.12,
@@ -151,7 +151,6 @@ export function Hero() {
     });
 
     gsap.to(supportingEls, {
-      opacity: 1,
       y: 0,
       duration: 0.75,
       stagger: 0.15,

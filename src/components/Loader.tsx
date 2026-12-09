@@ -71,10 +71,16 @@ export function Loader({ onComplete }: LoaderProps) {
   const [isHidden, setIsHidden] = useState(false);
 
   useEffect(() => {
-    // 1. Session check for returning users — skip full animation, signal loader done immediately
+    // 1. Skip loader curtain for search crawlers / automated headless browsers
+    //    and returning session visitors so Googlebot WRS never snapshots the overlay.
     if (typeof window !== "undefined") {
+      const isCrawler =
+        navigator.webdriver ||
+        /bot|googlebot|crawler|spider|bingbot|slurp|duckduckbot/i.test(
+          navigator.userAgent
+        );
       const visited = sessionStorage.getItem("hazy_visited");
-      if (visited) {
+      if (visited || isCrawler) {
         // Signal LenisProvider that loader is done so hash restore can start.
         (window as any).__hazyLoaded = true;
         setIsHidden(true);
