@@ -208,11 +208,11 @@ export function Hero() {
         >
           <div className="md:col-span-8 space-y-3 sm:space-y-4">
             <p className="text-[var(--text-secondary)] text-base sm:text-lg md:text-xl lg:text-[1.35rem] leading-[1.65] font-normal">
-              I&apos;m <strong className="text-[var(--text-primary)] font-semibold">Kyrell Santillan</strong> — a Computer Science graduate and software engineer from the Philippines. I build digital architectures the way architects engineer buildings:{" "}
+              I&apos;m <strong className="text-[var(--text-primary)] font-semibold">Kyrell Santillan</strong>, a Computer Science graduate and software engineer from the Philippines. I build websites, business systems, and automation tools—from local government queues and booking portals to cloud workflows—focusing on{" "}
               <strong className="text-[var(--text-primary)] font-medium border-b border-[var(--accent-primary)]/40 pb-0.5">
                 failure modes first, elegance second
               </strong>
-              . Specializing in high-throughput cloud automations, serverless infrastructure, resilient distributed tools, and interactive WebGL experiences.
+              .
             </p>
           </div>
 

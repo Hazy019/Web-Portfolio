@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     template: "%s | HAZY",
   },
   description:
-    "Kyrell Santillan (HAZY / Hazy019) is a full-stack developer in the Philippines building Next.js web apps, government queue systems, and AI cloud pipelines.",
+    "Kyrell Santillan (HAZY) is a software engineer from the Philippines who builds websites, business management systems, and everyday automation tools.",
   keywords: [
     "Kyrell Santillan",
     "Hazy",
@@ -83,7 +83,7 @@ export const metadata: Metadata = {
     siteName: "HAZY — Kyrell Santillan",
     title: "Kyrell Santillan — Full-Stack Developer & Systems Architect | HAZY",
     description:
-      "Portfolio of Kyrell Santillan (Hazy019), full-stack developer in the Philippines. Featured work: DTI Queue System, YouTube Shorts Pipeline, Polycon, SpellGate, IDEE-CLI, SentinelView.",
+      "Portfolio of Kyrell Santillan (Hazy019), a software engineer from the Philippines building websites, queue systems, and custom software.",
     images: [
       {
         url: "/opengraph-image.png",
@@ -98,7 +98,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Kyrell Santillan — Full-Stack Developer & Systems Architect | HAZY",
     description:
-      "Full-stack developer in the Philippines building Next.js apps, government infrastructure, and automated cloud pipelines.",
+      "Software engineer from the Philippines building websites, business systems, and custom software.",
     images: ["/opengraph-image.png"],
   },
   icons: {
@@ -132,7 +132,7 @@ export default function RootLayout({
         alternateName: ["HAZY", "Hazy019"],
         jobTitle: "Full-Stack Developer & Systems Architect",
         description:
-          "Kyrell Santillan (Hazy019) is a Computer Science graduate and full-stack software engineer from Bacolod City, Philippines, specializing in Next.js, TypeScript, Python, and cloud automation.",
+          "Kyrell Santillan (Hazy019) is a Computer Science graduate and software engineer from Bacolod City, Philippines. He builds websites, queue and booking systems, and software tools for businesses and teams.",
         url: `${SITE_URL}/`,
         // TODO: Add a portrait photo at public/kyrell-santillan.jpg and update this URL
         image: `${SITE_URL}/opengraph-image.png`,
