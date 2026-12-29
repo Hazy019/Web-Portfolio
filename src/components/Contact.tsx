@@ -11,6 +11,7 @@
  */
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { AmbientOrbs } from "./AmbientOrbs";
@@ -687,7 +688,13 @@ export function Contact() {
           <div className="font-display text-base font-extrabold text-[var(--text-primary)]">
             H<span className="text-[var(--accent-primary)]">AZY</span>
           </div>
-          <div>© 2026 Kyrell Santillan · Built with obsession 🇵🇭</div>
+          <div className="flex items-center gap-4">
+            <Link href="/projects" className="hover:text-[var(--accent-primary)] transition-colors">
+              Projects
+            </Link>
+            <span>·</span>
+            <span>© 2026 Kyrell Santillan · Built with obsession 🇵🇭</span>
+          </div>
         </div>
       </footer>
     </>

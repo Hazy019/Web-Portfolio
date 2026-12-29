@@ -10,6 +10,7 @@
  * Reference: https://nextjs.org/docs/app/api-reference/file-conventions/opengraph-image
  */
 import { ImageResponse } from "next/og";
+import { SITE_HOST } from "@/lib/site";
 
 export const runtime = "edge";
 
@@ -164,7 +165,7 @@ export default async function OGImage() {
                 display: "flex",
               }}
             >
-              hazy.cosedevs.com
+              {SITE_HOST}
             </span>
           </div>
 

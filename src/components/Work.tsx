@@ -2,6 +2,7 @@
 
 import { useRef, useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PROJECTS, ProjectData } from "@/lib/projectsData";
@@ -247,7 +248,13 @@ export function Work({ onOpenDoc }: WorkProps) {
           </h2>
         </div>
 
-        <div className="hidden sm:flex items-center gap-3 font-mono text-xs text-[var(--text-muted)]">
+        <div className="hidden sm:flex items-center gap-4 font-mono text-xs text-[var(--text-muted)]">
+          <Link
+            href="/projects"
+            className="text-[var(--accent-primary)] hover:underline font-semibold"
+          >
+            All Projects →
+          </Link>
           <span className="w-2 h-2 rounded-full bg-[var(--accent-primary)]" />
           <span>[ 01 / {String(totalProjects).padStart(2, "0")} START TO END ]</span>
         </div>
@@ -290,11 +297,11 @@ export function Work({ onOpenDoc }: WorkProps) {
                   <div className="relative w-full h-full overflow-hidden flex items-center justify-center">
                     <Image
                       src={project.imageSrc}
-                      alt={project.title}
+                      alt={`${project.title} — ${project.type} preview`}
                       fill
                       sizes="(max-width: 1024px) 100vw, 750px"
                       className="object-cover object-center scale-[1.04] group-hover:scale-[1.09] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
-                      priority={true}
+                      priority={idx === 0}
                     />
                   </div>
 
@@ -345,17 +352,21 @@ export function Work({ onOpenDoc }: WorkProps) {
 
                   {/* CTA Buttons */}
                   <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-[var(--border-subtle)]">
-                    <button
+                    <Link
+                      href={`/projects/${project.id}`}
                       onClick={(e) => {
-                        e.stopPropagation();
-                        onOpenDoc(project.id);
+                        if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          onOpenDoc(project.id);
+                        }
                       }}
                       className="px-5 py-2.5 rounded-xl bg-[var(--text-primary)] text-[var(--bg-primary)] hover:bg-[var(--accent-primary)] hover:text-white font-mono font-bold text-xs transition-colors inline-flex items-center gap-2 shadow-lg cursor-pointer"
                       aria-label={`View full specs for ${project.title}`}
                     >
                       View Full Specs
                       <ArrowUpRight className="w-4 h-4" />
-                    </button>
+                    </Link>
 
                     {project.repoUrl && (
                       <a

@@ -1,4 +1,31 @@
 /** @type {import('next').NextConfig} */
+const DEFAULT_SITE_URL = 'https://hazy.cosedevs.com';
+
+function normalizeSiteUrl(raw) {
+  const trimmed = raw && raw.trim();
+  if (!trimmed) return DEFAULT_SITE_URL;
+  const withProtocol = /^https?:\/\//i.test(trimmed)
+    ? trimmed
+    : `https://${trimmed}`;
+  return withProtocol.replace(/\/+$/, '');
+}
+
+const siteUrl = normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
+const siteHost = new URL(siteUrl).host;
+
+const isNonProduction =
+  Boolean(process.env.VERCEL_ENV) && process.env.VERCEL_ENV !== 'production';
+
+const legacyHosts = Array.from(
+  new Set([
+    'hazy-dev.vercel.app',
+    'hazyfactory.vercel.app',
+    'hazy.cosedevs.com',
+    'www.hazy.cosedevs.com',
+    `www.${siteHost}`,
+  ])
+).filter((host) => host !== siteHost);
+
 const nextConfig = {
   reactStrictMode: true,
   productionBrowserSourceMaps: true,
@@ -13,29 +40,15 @@ const nextConfig = {
     ],
   },
   async redirects() {
-    return [
-      {
-        source: '/:path*',
-        has: [{ type: 'host', value: 'hazy-dev.vercel.app' }],
-        destination: 'https://hazy.cosedevs.com/:path*',
-        permanent: true,
-      },
-      {
-        source: '/:path*',
-        has: [{ type: 'host', value: 'hazyfactory.vercel.app' }],
-        destination: 'https://hazy.cosedevs.com/:path*',
-        permanent: true,
-      },
-      {
-        source: '/:path*',
-        has: [{ type: 'host', value: 'www.hazy.cosedevs.com' }],
-        destination: 'https://hazy.cosedevs.com/:path*',
-        permanent: true,
-      },
-    ];
+    return legacyHosts.map((host) => ({
+      source: '/:path*',
+      has: [{ type: 'host', value: host }],
+      destination: `${siteUrl}/:path*`,
+      permanent: true,
+    }));
   },
   async headers() {
-    return [
+    const baseHeaders = [
       {
         source: '/:path*.(svg|jpg|png|webp|avif|gif|ico|woff|woff2|ttf|otf)',
         headers: [
@@ -46,6 +59,20 @@ const nextConfig = {
         ],
       },
     ];
+
+    if (isNonProduction) {
+      baseHeaders.push({
+        source: '/:path*',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow',
+          },
+        ],
+      });
+    }
+
+    return baseHeaders;
   },
 };
 
