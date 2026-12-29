@@ -107,7 +107,10 @@ export const metadata: Metadata = {
     apple: "/logo.png",
   },
   verification: {
-    google: "ZL-rIBLn4dRYbQvp5nrjL1SfCtzVrel-UX-sP3Pl9ME",
+    google: [
+      "ZL-rIBLn4dRYbQvp5nrjL1SfCtzVrel-UX-sP3Pl9ME",
+      "jurX14tSOTCPj1zMR21guSGjlv22Q17yRsd9fNjop5g",
+    ],
   },
 };
 
